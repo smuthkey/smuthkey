@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SMUTH KEY — Bảng giá</title>
+<style>
+  :root{
+    --bg:#f6f3ef; --panel:#ffffff; --panel-2:#faf7f3; --text:#1f1b17; --muted:#6e655d;
+    --border:#e8e1d9; --accent:#8b6b56; --ok:#1c7d55; --shadow:0 10px 30px rgba(20,14,9,.08);
+    --r:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171311; --panel:#1f1a17; --panel-2:#1b1613; --text:#f5efe9; --muted:#c7bdb4;
+      --border:#2f2925; --accent:#c8a996; --ok:#7ed2ac; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(900px 450px at 10% -10%, rgba(139,107,86,.10), transparent 60%),
+      radial-gradient(700px 350px at 90% 0%, rgba(139,107,86,.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Arial, Helvetica, system-ui, sans-serif;
+    line-height:1.65;
+  }
+  .container{width:min(1100px,92vw); margin:0 auto; padding:28px 0 40px;}
+
+  .hero{
+    background:linear-gradient(180deg, var(--panel-2), transparent);
+    border-bottom:1px solid var(--border);
+    padding:22px 0 8px;
+  }
+  .title{margin:0; font-size:clamp(28px,4vw,40px); font-weight:800; letter-spacing:.2px}
+  .subtitle{margin:6px 0 0; color:var(--muted); font-weight:600}
+  .meta{margin-top:6px; color:var(--muted); font-size:14px}
+  .note{
+    margin-top:14px; padding:12px 14px; border:1px solid var(--border); border-radius:12px;
+    background:linear-gradient(0deg, var(--panel), var(--panel-2));
+  }
+
+  .card{
+    margin-top:26px; background:var(--panel); border:1px solid var(--border);
+    border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .card h2{
+    margin:0; padding:16px 18px; font-size:20px; font-weight:800;
+    background:linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,0));
+    border-bottom:1px solid var(--border);
+  }
+  .table-wrap{overflow:auto}
+  table{width:100%; border-collapse:collapse; min-width:720px}
+  th, td{padding:16px 16px; border-bottom:1px solid var(--border); text-align:left}
+  thead th{
+    position:sticky; top:0; z-index:1;
+    font-size:12px; letter-spacing:.6px; text-transform:uppercase; color:var(--muted);
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+  }
+  tbody tr:hover{ background:rgba(139,107,86,.06) }
+  .price{font-weight:800; letter-spacing:.2px}
+  .right{text-align:right}
+  .badge{
+    display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:800;
+    border:1px solid color-mix(in oklab, var(--ok), #000 20%);
+    color: color-mix(in oklab, var(--ok), #000 10%);
+    background: color-mix(in oklab, var(--ok), #fff 85%);
+  }
+
+  @media (max-width:720px){
+    th,td{padding:14px 12px}
+    .title{font-size:clamp(26px,6vw,34px)}
+    .subtitle{font-size:15px}
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="container">
+      <h1 class="title">SMUTH KEY</h1>
+      <h2 class="subtitle">BẢNG GIÁ CHÍNH THỨC</h2>
+      <div class="meta">Cập nhật: <span id="last">—</span></div>
+      <div><strong>Lưu ý:</strong> Giá có thể thay đổi theo thời điểm. Vui lòng xác nhận lại trước khi mua.</div>
+      <div><strong>Hướng dẫn mua hàng:</strong> Tìm kiếm sản phầm cần mua bên dưới hoặc nếu cần tìm sản phẩm khác, hãy liên hệ với chúng tôi để được hỗ trợ.</div>
+      <div><strong>Instagram:</strong> @smuthkey</div>
+      <div><strong>Email:</strong> smuthkey@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="card">
+      <h2>Bảng giá</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên sản phẩm</th>
+              <th>Thời gian</th>
+              <th class="right">Giá bán</th>
+              <th>Tình trạng</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const PRODUCTS = [
+    { name:"Capcut Pro",               type:"1 tháng", price:"50,000 đ",  status:"Còn hàng" },
+    { name:"Netflix Slot chung",       type:"1 tháng", price:"40,000 đ",  status:"Còn hàng" },
+    { name:"Studocu Premium",          type:"1 tháng", price:"20,000 đ",  status:"Còn hàng" },
+    { name:"Office 365 + 1TB Outlook", type:"1 năm",   price:"100,000 đ", status:"Còn hàng" },
+    { name:"Office 365 + 1TB Outlook", type:"1 tháng", price:"20,000 đ",  status:"Còn hàng" },
+    { name:"Gemini AI Pro",            type:"1 tháng", price:"50,000 đ",  status:"Còn hàng" },
+    { name:"Gemini AI Plus",           type:"1 tháng", price:"20,000 đ",  status:"Còn hàng" },
+    { name:"Pornhub Premium",          type:"1 tháng", price:"20,000 đ",  status:"Còn hàng" },
+    { name:"ChatGPT Plus",             type:"1 tháng", price:"100,000 đ", status:"Còn hàng" }
+  ];
+
+  document.getElementById('last').textContent = new Date().toLocaleDateString('vi-VN');
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tbody = document.getElementById('tbody');
+  if (!PRODUCTS.length){
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted)">Chưa có dữ liệu.</td></tr>`;
+  } else {
+    PRODUCTS.forEach((p,i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${esc(p.name)}</td>
+        <td>${esc(p.type||'')}</td>
+        <td class="right price">${esc(p.price||'')}</td>
+        <td><span class="badge">${esc(p.status||'Còn hàng')}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+</script>
+</body>
+</html>
